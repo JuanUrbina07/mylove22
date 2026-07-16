@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museo de Recuerdos — Feliz Cumpleaños</title>
+  <meta name="description" content="Un museo virtual de recuerdos, construido con amor para celebrar un cumpleaños especial.">
+
+  <!-- Three.js desde CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+
+  <!-- ── Canvas 3D ─────────────────────────────────────────────────────── -->
+  <div id="canvas-container"></div>
+
+  <!-- ── Pantalla de carga ─────────────────────────────────────────────── -->
+  <div id="loading-screen">
+    <div class="loading-heart">♡</div>
+    <div class="loading-text">Preparando tus recuerdos…</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+
+  <!-- ── Pantalla de bienvenida ─────────────────────────────────────────── -->
+  <div id="welcome-screen" style="display:none;">
+    <div class="welcome-decoration">🌸</div>
+
+    <h1 class="welcome-title">Museo de Recuerdos</h1>
+    <p class="welcome-subtitle">Un paseo por tu historia</p>
+
+    <div class="welcome-divider"></div>
+
+    <div class="welcome-controls">
+      <div class="welcome-control-row">
+        <span class="key-badge">W A S D</span>
+        <span>Caminar</span>
+      </div>
+      <div class="welcome-control-row">
+        <span class="key-badge">🖱 Mouse</span>
+        <span>Mirar alrededor</span>
+      </div>
+      <div class="welcome-control-row">
+        <span class="key-badge">E</span>
+        <span>Interactuar con un recuerdo</span>
+      </div>
+      <div class="welcome-control-row">
+        <span class="key-badge">Shift</span>
+        <span>Caminar más rápido</span>
+      </div>
+      <div class="welcome-control-row">
+        <span class="key-badge">Esc</span>
+        <span>Pausar / liberar mouse</span>
+      </div>
+    </div>
+
+    <button id="start-btn">✨ Comenzar el recorrido</button>
+  </div>
+
+  <!-- ── Pointer Lock Overlay ───────────────────────────────────────────── -->
+  <div id="pointer-lock-overlay" class="hidden">
+    <div class="pl-icon">🖱</div>
+    <p class="pl-text">Click para continuar</p>
+    <p class="pl-hint">Esc para liberar el mouse</p>
+  </div>
+
+  <!-- ── HUD ────────────────────────────────────────────────────────────── -->
+  <div id="hud">
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+      <div class="crosshair-dot"></div>
+    </div>
+
+    <!-- Prompt "Presiona E" -->
+    <div id="interact-prompt">
+      <div class="prompt-key">E</div>
+      <span class="prompt-text">Presiona para ver</span>
+      <span id="interact-hotspot-name"></span>
+    </div>
+
+  </div>
+
+  <!-- ── Modal de recuerdo ──────────────────────────────────────────────── -->
+  <div id="modal-overlay"></div>
+
+  <div id="memory-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-photo-wrap">
+        <img id="modal-photo" src="" alt="Foto del recuerdo">
+      </div>
+      <div class="modal-body">
+        <span class="modal-room-tag">Recuerdo</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-close-btn">Cerrar &nbsp; Esc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Mensaje final ──────────────────────────────────────────────────── -->
+  <div id="final-message-overlay">
+    <div class="final-content">
+      <h2 id="final-title"></h2>
+      <div id="final-message-text"></div>
+      <div class="final-actions">
+        <button id="close-final-btn">Salir de la app</button>
+        <button id="restart-final-btn">Reiniciar la app</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Audio (opcional) ───────────────────────────────────────────────── -->
+  <audio id="ambient-audio" preload="auto">
+    <source src="assets/audio/audio22.mp4" type="audio/mp4">
+  </audio>
+  <audio id="final-audio" preload="none">
+    <source src="assets/audio/final-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ── Scripts (módulos ES6) ──────────────────────────────────────────── -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
